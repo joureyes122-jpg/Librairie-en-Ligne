@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librairie en Ligne - Livres d'Exception</title>
+    <style>
+        /* Variables CSS pour une cohérence des couleurs */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f9f9f9;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --gray: #95a5a6;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Reset et styles de base */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* En-tête et navigation */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="50" font-size="30" fill="rgba(255,255,255,0.05)">📚</text></svg>');
+            background-repeat: repeat;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            font-style: italic;
+        }
+        
+        .hero-section {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 3rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            margin: 0 0.5rem;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Conteneur principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Section de présentation */
+        .presentation {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .presentation h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .presentation h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .presentation p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Grille de livres */
+        .book-section {
+            margin-bottom: 3rem;
+        }
+        
+        .book-section h2 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .book-section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .book-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .book-image {
+            height: 350px;
+            overflow: hidden;
+        }
+        
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .book-card:hover .book-image img {
+            transform: scale(1.05);
+        }
+        
+        .book-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .book-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+        
+        .book-info .author {
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .book-info .description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        
+        .book-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 1.2rem;
+        }
+        
+        /* Formulaire d'achat (caché par défaut) */
+        .purchase-form-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .purchase-form {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .close-form {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--gray);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+        
+        .close-form:hover {
+            color: var(--accent);
+        }
+        
+        .purchase-form h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .selected-book-info {
+            background-color: #f5f5f5;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        /* Boutons */
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-buy {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+        
+        .btn-buy:hover {
+            background-color: #219653;
+            transform: translateY(-3px);
+        }
+        
+        /* Section contact */
+        .contact-section {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .contact-section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 300px;
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-section {
+                height: 400px;
+            }
+            
+            .hero-content {
+                padding: 2rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .book-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                margin: 0.2rem 0;
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <h1>📚 Librairie en Ligne</h1>
+        <p>Votre destination pour des livres d'exception</p>
+    </header>
+    
+    <!-- Section héroïque -->
+    <div class="hero-section">
+        <div class="hero-content">
+            <h2>Plongez dans l'univers des livres</h2>
+            <p>Découvrez notre sélection soigneusement choisie de chefs-d'œuvre littéraires, de classiques intemporels et de nouveautés passionnantes. Livraison rapide et service personnalisé.</p>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#presentation">Présentation</a>
+            <a href="#livres">Nos Livres</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    
+    <!-- Contenu principal -->
+    <div class="container">
+        <!-- Section présentation -->
+        <section id="presentation" class="presentation">
+            <h2>Bienvenue dans notre librairie</h2>
+            <p>Depuis plus de 20 ans, nous sélectionnons avec passion les œuvres les plus remarquables pour nos lecteurs. Notre équipe de libraires experts est à votre disposition pour vous conseiller et vous guider dans vos découvertes littéraires.</p>
+            <p>Que vous soyez à la recherche d'un classique intemporel, d'une nouveauté à succès ou d'un ouvrage spécialisé, vous trouverez chez nous le livre qui saura vous captiver.</p>
+        </section>
+        
+        <!-- Section livres -->
+        <section id="livres" class="book-section">
+            <h2>Notre Sélection</h2>
+            <div class="book-grid">
+                <!-- Livre 1 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Le Petit Prince">
+                    </div>
+                    <div class="book-info">
+                        <h3>ATLAS ANATOMIE</h3>
+                        <p class="author">ATLAS  MEDICALE</p>
+                        <p class="description">Un conte poétique et philosophique qui parle d'amitié, d'amour et de la perte de l'innocence, à travers les yeux d'un jeune prince voyageant à travers l'univers.</p>
+                        <p class="book-price">450MAD</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Le Petit Prince', 'Antoine de Saint-Exupéry', 15.90)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 2 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w-1350&q=80" alt="1984">
+                    </div>
+                    <div class="book-info">
+                        <h3>1984</h3>
+                        <p class="author">George Orwell</p>
+                        <p class="description">Un roman dystopique dépeignant une société totalitaire sous surveillance constante, où la pensée individuelle est criminalisée.</p>
+                        <p class="book-price">12500MAD</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('1984', 'George Orwell', 12.50)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 3 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1609260057672-4650c8e7eac5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Harry Potter">
+                    </div>
+                    <div class="book-info">
+                        <h3>Harry Potter à l'école des sorciers</h3>
+                        <p class="author">J.K. Rowling</p>
+                        <p class="description">Le premier tome de la saga magique qui a captivé des millions de lecteurs à travers le monde. Découvrez l'univers enchanté de Poudlard.</p>
+                        <p class="book-price">1800MAD</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Harry Potter à l\'école des sorciers', 'J.K. Rowling', 18.90)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 4 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Les Misérables">
+                    </div>
+                    <div class="book-info">
+                        <h3>Les Misérables</h3>
+                        <p class="author">Victor Hugo</p>
+                        <p class="description">Une fresque historique et sociale monumentale qui suit le destin de Jean Valjean, ancien forçat cherchant la rédemption dans la France du XIXe siècle.</p>
+                        <p class="book-price">2250MAD</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Les Misérables', 'Victor Hugo', 22.50)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 5 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ne tirez pas sur l'oiseau moqueur">
+                    </div>
+                    <div class="book-info">
+                        <h3>Ne tirez pas sur l'oiseau moqueur</h3>
+                        <p class="author">Harper Lee</p>
+                        <p class="description">Un roman poignant sur l'injustice raciale dans l'Alabama des années 1930, raconté à travers les yeux d'une jeune fille.</p>
+                        <p class="book-price">1400MAD</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Ne tirez pas sur l\'oiseau moqueur', 'Harper Lee', 14.90)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 6 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1531901599638-a88c5bc9f03d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Le Seigneur des Anneaux">
+                    </div>
+                    <div class="book-info">
+                        <h3>Le Seigneur des Anneaux</h3>
+                        <p class="author">J.R.R. Tolkien</p>
+                        <p class="description">L'épopée fantastique ultime, où un hobbit humble entreprend une quête périlleuse pour détruire un anneau maléfique et sauver la Terre du Milieu.</p>
+                        <p class="book-price">25,90 €</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Le Seigneur des Anneaux', 'J.R.R. Tolkien', 25.90)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 7 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Orgueil et Préjugés">
+                    </div>
+                    <div class="book-info">
+                        <h3>Orgueil et Préjugés</h3>
+                        <p class="author">Jane Austen</p>
+                        <p class="description">Un chef-d'œuvre de la littérature anglaise qui explore les questions de moralité, d'éducation, de mariage et de statut social au début du XIXe siècle.</p>
+                        <p class="book-price">13,50 €</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Orgueil et Préjugés', 'Jane Austen', 13.50)">Acheter ce livre</button>
+                    </div>
+                </div>
+                
+                <!-- Livre 8 -->
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Dune">
+                    </div>
+                    <div class="book-info">
+                        <h3>Dune</h3>
+                        <p class="author">Frank Herbert</p>
+                        <p class="description">Un classique de la science-fiction se déroulant sur la planète désertique d'Arrakis, où se mêlent politique, religion, écologie et destin.</p>
+                        <p class="book-price">21,90 €</p>
+                        <button class="btn-buy" onclick="openPurchaseForm('Dune', 'Frank Herbert', 21.90)">Acheter ce livre</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section contact -->
+        <section id="contact" class="contact-section">
+            <h2>Contactez-nous</h2>
+            <p>Nos libraires sont à votre disposition pour vous conseiller et répondre à toutes vos questions.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>ahmedjouhari2000icloud.com/photo-1507003211169-0a1dd7228f2d</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <h3>Téléphone</h3>
+                    <p>07 53 94 02 17</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <h3>Adresse</h3>
+                    <p>TANGER,MAROC</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Formulaire d'achat (caché par défaut) -->
+    <div id="purchaseFormContainer" class="purchase-form-container">
+        <div class="purchase-form">
+            <button class="close-form" onclick="closePurchaseForm()">&times;</button>
+            <h2>Finaliser votre achat</h2>
+            
+            <div id="selectedBookInfo" class="selected-book-info">
+                <!-- Les informations du livre seront insérées ici par JavaScript -->
+            </div>
+            
+            <form id="purchaseForm" onsubmit="submitPurchaseForm(event)">
+                <div class="form-group">
+                    <label for="clientName">Nom complet *</label>
+                    <input type="text" id="clientName" name="clientName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientEmail">Adresse email *</label>
+                    <input type="email" id="clientEmail" name="clientEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientPhone">Téléphone</label>
+                    <input type="tel" id="clientPhone" name="clientPhone">
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientAddress">Adresse de livraison *</label>
+                    <textarea id="clientAddress" name="clientAddress" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantité *</label>
+                    <select id="quantity" name="quantity" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentMethod">Méthode de paiement *</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">Sélectionnez une option</option>
+                        <option value="card">Carte bancaire</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="transfer">Virement bancaire</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientMessage">Message (optionnel)</label>
+                    <textarea id="clientMessage" name="clientMessage" rows="4" placeholder="Des instructions particulières pour la livraison ?"></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Confirmer la commande</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Librairie en Ligne. Tous droits réservés.</p>
+        <p>Livraison offerte à partir de 300MAD d'achat</p>
+    </footer>
+    
+    <script>
+        // Variables pour stocker les informations du livre sélectionné
+        let selectedBook = {
+            title: '',
+            author: '',
+            price: 0
+        };
+        
+        // Fonction pour ouvrir le formulaire d'achat
+        function openPurchaseForm(title, author, price) {
+            selectedBook = {
+                title: title,
+                author: author,
+                price: price
+            };
+            
+            // Mettre à jour les informations du livre dans le formulaire
+            document.getElementById('selectedBookInfo').innerHTML = `
+                <h3>${title}</h3>
+                <p><strong>Auteur:</strong> ${author}</p>
+                <p><strong>Prix unitaire:</strong> ${price.toFixed(2)} €</p>
+            `;
+            
+            // Réinitialiser le formulaire
+            document.getElementById('purchaseForm').reset();
+            
+            // Afficher le formulaire
+            document.getElementById('purchaseFormContainer').style.display = 'flex';
+            
+            // Empêcher le défilement de la page de fond
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Fonction pour fermer le formulaire d'achat
+        function closePurchaseForm() {
+            document.getElementById('purchaseFormContainer').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Fonction pour soumettre le formulaire d'achat
+        function submitPurchaseForm(event) {
+            event.preventDefault();
+            
+            // Récupérer les valeurs du formulaire
+            const name = document.getElementById('clientName').value;
+            const email = document.getElementById('clientEmail').value;
+            const quantity = document.getElementById('quantity').value;
+            const totalPrice = (selectedBook.price * quantity).toFixed(2);
+            
+            // Afficher un message de confirmation
+            alert(`Merci ${name} pour votre commande !\n\nVous avez commandé "${selectedBook.title}" (x${quantity})\nTotal: ${totalPrice} €\n\nUn email de confirmation a été envoyé à ${email}`);
+            
+            // Fermer le formulaire
+            closePurchaseForm();
+            
+            // Ici, normalement, on enverrait les données à un serveur
+            // Pour cet exemple, on se contente d'afficher l'alerte
+        }
+        
+        // Fermer le formulaire si l'utilisateur clique en dehors
+        document.getElementById('purchaseFormContainer').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closePurchaseForm();
+            }
+        });
+        
+        // Navigation fluide
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
